@@ -1,0 +1,11 @@
+vendor/
+node_modules/
+dist/
+www/
+.env
+.DS_Store
+*.log
+.angular/
+.cache/
+.gradle/
+Evaluación de developer.docx

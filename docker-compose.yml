@@ -1,0 +1,55 @@
+services:
+  api:
+    build: ./api/docker/php
+    container_name: eva_api
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: eva
+      DB_USER: eva
+      DB_PASS: eva
+      JWT_SECRET: eva-secret-para-firma-hs256-larga-2026
+      JWT_TTL: 3600
+    volumes:
+      - ./api:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mariadb:11.4.9
+    container_name: eva_mysql
+    ports:
+      - "3308:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: eva
+      MARIADB_USER: eva
+      MARIADB_PASSWORD: eva
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./api/database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  android:
+    build: ./mobile/docker/android
+    container_name: eva_android
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    profiles: ["android"]
+    volumes:
+      - ./mobile:/app
+      - gradle-cache:/root/.gradle
+    environment:
+      - JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+
+volumes:
+  mysql_data:
+  gradle-cache:

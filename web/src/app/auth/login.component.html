@@ -1,0 +1,25 @@
+<div class="auth-page">
+  <form class="card" (ngSubmit)="submit()">
+    <h2>Iniciar sesión</h2>
+
+    <label>
+      Email
+      <input type="email" name="email" [(ngModel)]="email" required />
+    </label>
+
+    <label>
+      Contraseña
+      <input type="password" name="password" [(ngModel)]="password" required />
+    </label>
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    <button type="submit">Entrar</button>
+
+    <p class="link">
+      ¿No tienes cuenta? <a routerLink="/register">Regístrate</a>
+    </p>
+  </form>
+</div>

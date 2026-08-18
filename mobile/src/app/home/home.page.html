@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mis tareas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-chip [color]="online ? 'success' : 'danger'" (click)="syncNow()">
+    <ion-icon [name]="online ? 'cloud-done-outline' : 'cloud-offline-outline'"></ion-icon>
+    <ion-label>{{ online ? 'En línea' : 'Sin conexión' }}</ion-label>
+    @if (syncing) {
+      <ion-spinner name="crescent" style="width: 16px; height: 16px"></ion-spinner>
+    }
+  </ion-chip>
+
+  <ion-list inset>
+    <ion-item>
+      <ion-input placeholder="Título" [(ngModel)]="title"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input placeholder="Descripción (opcional)" [(ngModel)]="description"></ion-input>
+    </ion-item>
+    <ion-button expand="block" (click)="save()">
+      {{ editing ? 'Guardar cambios' : 'Agregar tarea' }}
+    </ion-button>
+    @if (editing) {
+      <ion-button expand="block" fill="clear" (click)="reset()">Cancelar</ion-button>
+    }
+  </ion-list>
+
+  <ion-list>
+    @for (task of tasks; track task.id) {
+      <ion-item [class.done]="task.completed">
+        <ion-checkbox slot="start" [checked]="task.completed === 1" (ionChange)="toggle(task)"></ion-checkbox>
+        <ion-label>
+          <h2>{{ task.title }}</h2>
+          @if (task.description) {
+            <p>{{ task.description }}</p>
+          }
+          @if (task.pending === 1) {
+            <small class="pending">pendiente de sincronizar</small>
+          }
+        </ion-label>
+        <ion-buttons slot="end">
+          <ion-button fill="clear" (click)="edit(task)">
+            <ion-icon name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" color="danger" (click)="remove(task)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-item>
+    } @empty {
+      <ion-item>
+        <ion-label class="ion-text-center">Sin tareas por ahora</ion-label>
+      </ion-item>
+    }
+  </ion-list>
+</ion-content>

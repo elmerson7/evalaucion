@@ -1,0 +1,12 @@
+.done {
+  opacity: 0.6;
+
+  h2 {
+    text-decoration: line-through;
+  }
+}
+
+.pending {
+  color: #f9a825;
+  font-size: 0.75rem;
+}

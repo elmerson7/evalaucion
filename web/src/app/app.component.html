@@ -1,0 +1,8 @@
+@if (auth.token()) {
+  <nav>
+    <span class="logo">ToDo</span>
+    <button class="secondary" (click)="auth.logout()">Salir</button>
+  </nav>
+}
+
+<router-outlet />

@@ -1,0 +1,51 @@
+<div class="container">
+  <h1>{{ editing ? 'Editar tarea' : 'Nueva tarea' }}</h1>
+
+  <form class="task-form" (ngSubmit)="save()">
+    <input
+      type="text"
+      name="title"
+      placeholder="Título"
+      [(ngModel)]="title"
+      required
+    />
+    <textarea
+      name="description"
+      placeholder="Descripción (opcional)"
+      [(ngModel)]="description"
+    ></textarea>
+
+    <div class="actions">
+      @if (editing) {
+        <button type="button" class="secondary" (click)="reset()">Cancelar</button>
+      }
+      <button type="submit">{{ editing ? 'Guardar' : 'Agregar' }}</button>
+    </div>
+  </form>
+
+  <ul class="task-list">
+    @for (task of tasks; track task.id) {
+      <li [class.done]="task.completed">
+        <div class="task-info">
+          <strong>{{ task.title }}</strong>
+          @if (task.description) {
+            <p>{{ task.description }}</p>
+          }
+        </div>
+        <div class="task-actions">
+          <input
+            type="checkbox"
+            [checked]="task.completed"
+            (change)="toggle(task)"
+            title="Marcar como completada"
+          />
+          <button class="secondary" (click)="complete(task)">Completar</button>
+          <button class="secondary" (click)="edit(task)">Editar</button>
+          <button class="danger" (click)="remove(task)">Eliminar</button>
+        </div>
+      </li>
+    } @empty {
+      <li class="empty">Sin tareas por ahora.</li>
+    }
+  </ul>
+</div>
