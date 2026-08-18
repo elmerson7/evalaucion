@@ -1,4 +1,4 @@
-# Eva — ToDo App
+# Reto Técnico — ToDo App
 
 Evaluación de Desarrollador FullStack: aplicación de registro de tareas con API REST en PHP, frontend web en Angular y app móvil con Ionic + Capacitor que funciona sin conexión.
 
